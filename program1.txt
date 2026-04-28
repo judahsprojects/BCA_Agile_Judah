@@ -1,1 +1,32 @@
-hello judah
+import java.util.Scanner;
+import java.util.Random;
+
+public class GuessingGame {
+    public static void main(String[] args) {
+        Scanner reader = new Scanner(System.in);
+        Random rand = new Random();
+        int numberToGuess = rand.nextInt(100) + 1;
+        int numberOfTries = 0;
+        int guess = 0;
+        boolean win = false;
+
+        System.out.println("Guess a number between 1 and 100:");
+
+        while (!win) {
+            guess = reader.nextInt();
+            numberOfTries++;
+
+            if (guess == numberToGuess) {
+                win = true;
+            } else if (guess < numberToGuess) {
+                System.out.println("Too low! Try again:");
+            } else {
+                System.out.println("Too high! Try again:");
+            }
+        }
+
+        System.out.println("Win! The number was " + numberToGuess);
+        System.out.println("It took you " + numberOfTries + " tries.");
+        reader.close();
+    }
+}
